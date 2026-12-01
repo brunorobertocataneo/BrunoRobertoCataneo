@@ -22,14 +22,22 @@ jobs:
           card: stats
           options: username=brunorobertocataneo&show_icons=true&theme=tokyonight&hide_border=true
           path: assets/github-stats-card.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Gerar linguagens
         uses: readme-tools/github-readme-stats-action@v1
         with:
           card: top-langs
           options: username=brunorobertocataneo&layout=compact&theme=tokyonight&hide_border=true
           path: assets/github-languages-card.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+      - name: Validar cartões
+        run: |
+          for card in assets/github-stats-card.svg assets/github-languages-card.svg; do
+            if grep -qiE 'Something went wrong|Resource not accessible|data-testid="message"' "$card"; then
+              echo "::error::Falha na consulta das estatísticas; configure STATS_TOKEN."
+              exit 1
+            fi
+          done
       - name: Salvar cartões
         run: |
           git config user.name "github-actions[bot]"
