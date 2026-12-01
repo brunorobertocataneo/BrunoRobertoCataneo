@@ -88,8 +88,8 @@ Sou estudante de **Ciência da Computação na UNOESC** e atuo com tecnologia, s
 
 <div align="center">
 
-<a href="https://github.com/brunorobertocataneo?tab=repositories"><img height="170" src="./assets/github-stats-card.svg" alt="Estatísticas do perfil GitHub" /></a>
-<a href="https://github.com/brunorobertocataneo?tab=repositories"><img height="170" src="./assets/github-languages-card.svg" alt="Linguagens e tecnologias do perfil" /></a>
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=brunorobertocataneo&show_icons=true&theme=tokyonight&hide_border=true" alt="Estatísticas do GitHub" />
+<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=brunorobertocataneo&layout=compact&theme=tokyonight&hide_border=true" alt="Linguagens mais presentes nos repositórios públicos" />
 
 </div>
 
